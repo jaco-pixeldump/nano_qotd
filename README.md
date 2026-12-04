@@ -1,5 +1,14 @@
 # Nano QOTD — Quote of the Day on a 1.28" GC9A01 Circular Display
 
+<p align="center">
+  <a href="https://youtu.be/PjOVo-DDfP4">
+    <img src="https://img.shields.io/badge/YouTube-From%20Idea%20to%20Running%20Device-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Nano QOTD: From Idea to Running Device on YouTube" />
+  </a>
+</p>
+<p align="center">
+  🎬 <b>Project Video (From Idea to Running Device):</b> <a href="https://youtu.be/PjOVo-DDfP4">https://youtu.be/PjOVo-DDfP4</a>
+</p>
+
 A complete embedded firmware (**PlatformIO / pioarduino**) and cross-platform host ecosystem (**Web Serial Studio + Headless Python Daemon**) that streams 4× supersampled **Quote of the Day** cards with full-color author portraits, Playfair Display typography, and historic engraved damask overlays to a **240×240 circular GC9A01 SPI TFT LCD** driven by a classic **Arduino Nano (ATmega328P — 2 KB RAM)**.
 
 ## Rendering Previews (`240×240` Circular Output)

@@ -1,5 +1,14 @@
 # Nano QOTD (Quote of the Day) with GC9A01 SPI Display
 
+<p align="center">
+  <a href="https://youtu.be/PjOVo-DDfP4">
+    <img src="https://img.shields.io/badge/YouTube-From%20Idea%20to%20Running%20Device-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Nano QOTD: From Idea to Running Device on YouTube" />
+  </a>
+</p>
+<p align="center">
+  🎬 <b>Project Video (From Idea to Running Device):</b> <a href="https://youtu.be/PjOVo-DDfP4">https://youtu.be/PjOVo-DDfP4</a>
+</p>
+
 A complete embedded firmware and software ecosystem that visualizes the **Quote of the Day** with a **color portrait of the author** on a 240x240 circular **GC9A01 SPI TFT LCD**, driven by an **Arduino Nano (ATmega328P / ESP32)** and a **Web Serial Studio / Headless Python Daemon**.
 
 ---
