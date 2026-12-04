@@ -2,12 +2,35 @@
 
 A complete embedded firmware (**PlatformIO / pioarduino**) and cross-platform host ecosystem (**Web Serial Studio + Headless Python Daemon**) that streams 4× supersampled **Quote of the Day** cards with full-color author portraits, Playfair Display typography, and historic engraved damask overlays to a **240×240 circular GC9A01 SPI TFT LCD** driven by a classic **Arduino Nano (ATmega328P — 2 KB RAM)**.
 
+## Rendering Previews (`240×240` Circular Output)
+
 <p align="center">
   <img src="nano_qotd/tools/preview_render_1_da_vinci_damask.png" alt="Leonardo da Vinci — Emerald + Venetian Damask" width="220" />
   &nbsp;&nbsp;&nbsp;
   <img src="nano_qotd/tools/preview_render_2_shakespeare_damask.png" alt="William Shakespeare — Scarlet + Victorian Damask" width="220" />
   &nbsp;&nbsp;&nbsp;
   <img src="nano_qotd/tools/preview_render_3_dante_plain.png" alt="Dante Alighieri — Cobalt Plain Gradient" width="220" />
+</p>
+<p align="center">
+  <sub><b>Left:</b> Leonardo da Vinci (IT, Emerald + Venetian Damask) &nbsp;•&nbsp; <b>Center:</b> William Shakespeare (EN, Scarlet + Victorian Damask) &nbsp;•&nbsp; <b>Right:</b> Dante Alighieri (IT, Cobalt Plain Gradient)</sub>
+</p>
+
+---
+
+## WebApp Studio Screenshots
+
+<p align="center">
+  <img src="webapp/screenshots/webapp_studio_main.png" alt="Nano QOTD WebApp Studio — Main Interface" width="100%" />
+</p>
+<p align="center">
+  <sub><b>Nano QOTD Studio:</b> Live 240×240 circular GC9A01 simulator, Web Serial connection bar, damask &amp; background selector, and searchable 1,488-quote / 658-author browser.</sub>
+</p>
+
+<p align="center">
+  <img src="webapp/screenshots/webapp_studio_config.png" alt="Nano QOTD WebApp Studio — Configuration Manager" width="92%" />
+</p>
+<p align="center">
+  <sub><b>Configuration Manager:</b> Toggle any of the 5 quote collections, auto-refresh timer, no-repeat window, language, damask overlay mode, and serial defaults (saved to <code>webapp/res/config.json</code>).</sub>
 </p>
 
 ---
@@ -81,6 +104,7 @@ nano_qotd/
 └── webapp/                             # Web Serial Studio & Headless Python Daemon
     ├── index.html                      # Redirects to world/index.html
     ├── README.md                       # Detailed WebApp & Headless documentation
+    ├── screenshots/                    # WebApp Studio & Configuration Manager screenshots
     ├── world/                          # Standalone static frontend (CSS, JS, Playfair fonts, images)
     └── res/                            # Python server, headless bridge, launchers & 5 QOTD JSON databases
 ```

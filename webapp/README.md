@@ -4,6 +4,35 @@ A complete embedded firmware and software ecosystem that visualizes the **Quote 
 
 ---
 
+## 🖼️ Rendering Previews & WebApp Studio
+
+<p align="center">
+  <img src="../nano_qotd/tools/preview_render_1_da_vinci_damask.png" alt="Leonardo da Vinci — Emerald + Venetian Damask" width="210" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="../nano_qotd/tools/preview_render_2_shakespeare_damask.png" alt="William Shakespeare — Scarlet + Victorian Damask" width="210" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="../nano_qotd/tools/preview_render_3_dante_plain.png" alt="Dante Alighieri — Cobalt Plain Gradient" width="210" />
+</p>
+<p align="center">
+  <sub><b>240×240 Hardware Previews:</b> Leonardo da Vinci (Emerald + Venetian Damask) &nbsp;•&nbsp; William Shakespeare (Scarlet + Victorian Damask) &nbsp;•&nbsp; Dante Alighieri (Cobalt Plain)</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/webapp_studio_main.png" alt="Nano QOTD WebApp Studio — Main Interface" width="100%" />
+</p>
+<p align="center">
+  <sub><b>WebApp Studio Main View:</b> Circular GC9A01 bezel simulator, Web Serial controls, damask/background selectors, and 1,488-quote author browser.</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/webapp_studio_config.png" alt="Nano QOTD WebApp Studio — Configuration Manager" width="92%" />
+</p>
+<p align="center">
+  <sub><b>Configuration Manager Dialog:</b> Live control over all 5 quote collections, auto-refresh timer, no-repeat window, damask mode, and serial defaults.</sub>
+</p>
+
+---
+
 ## 📁 Project Structure
 
 ```
@@ -65,6 +94,12 @@ nano/nano_qotd/
 ---
 
 ## ⚡ Hardware Pinout & Wiring
+
+<p align="center">
+  <a href="../nano_qotd/tools/schematic.svg">
+    <img src="../nano_qotd/tools/schematic.png" alt="Nano QOTD Hardware Wiring Schematic" width="100%" />
+  </a>
+</p>
 
 | GC9A01 Pin (Front L→R) | Arduino Nano Pin | Notes |
 | :--- | :--- | :--- |
