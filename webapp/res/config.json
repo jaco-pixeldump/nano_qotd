@@ -1,0 +1,46 @@
+{
+  "serial": {
+    "port": "/dev/ttyUSB0",
+    "baud_rate": 500000,
+    "auto_detect": true,
+    "timeout_seconds": 2
+  },
+  "timer": {
+    "enabled": true,
+    "interval_minutes": 60,
+    "no_repeat_window": 20
+  },
+  "behavior": {
+    "fetch_on_startup": true,
+    "button_trigger_enabled": true,
+    "auto_refresh_minutes": 60,
+    "retry_attempts": 3,
+    "language": "it"
+  },
+  "display": {
+    "width": 240,
+    "height": 240,
+    "block_size": 240,
+    "damask_mode": "always",
+    "damask_opacity": 0.09
+  },
+  "quote_source": {
+    "qotd_folder": "qotd",
+    "include_historical": true,
+    "include_cinema": true,
+    "include_music_art": true,
+    "include_music_mainstream": true,
+    "include_literature": true,
+    "overall_random": true,
+    "historical_mode": true,
+    "era": "renaissance_to_20th_century",
+    "only_deceased": true,
+    "language": "it",
+    "local_database": "historical_quotes.json",
+    "cinema_database": "cinema_quotes.json",
+    "music_art_database": "music_art_quotes.json",
+    "music_mainstream_database": "music_mainstream_quotes.json",
+    "literature_database": "literature_quotes.json",
+    "use_fallback_if_offline": true
+  }
+}

@@ -1,0 +1,37 @@
+# ==============================================================================
+# Nano QOTD — Git Ignore Rules (Firmware + WebApp / Headless Bridge)
+# ==============================================================================
+
+# Local scratch / private reference assets
+stuff/
+**/stuff/
+
+# PlatformIO / pioarduino build artifacts & IDE metadata
+.pio/
+**/.pio/
+.vscode/
+**/.vscode/
+*.code-workspace
+.idea/
+
+# Python bytecode, caches & virtual environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Runtime WebApp & Headless caches (regenerated automatically on demand,
+# or pre-populated via: python3 webapp/res/cache_all_portraits.py)
+webapp/cache/
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+*.bak

@@ -1,0 +1,4 @@
+# Python dependencies for Nano QOTD Headless Serial Bridge
+# (WebApp server.py uses only the Python 3 standard library)
+pyserial>=3.5
+pillow>=10.0.0

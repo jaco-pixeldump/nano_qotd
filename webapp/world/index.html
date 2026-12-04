@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano QOTD • GC9A01 Serial Bridge</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="misc/imgs/favicon.png">
+    <link rel="icon" href="misc/imgs/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="misc/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-group">
+            <img src="misc/imgs/initial_screen-nologo.svg" alt="Quote of the Day Logo" class="header-qotd-logo">
+            <span class="header-logo-divider" aria-hidden="true"></span>
+            <a href="https://etlabora.info" target="_blank" rel="noopener noreferrer" class="header-mf-link" title="Visit etlabora.info">
+                <img src="misc/imgs/mfai_logo.png" alt="MFAI Logo" class="header-mf-logo">
+            </a>
+            <div>
+                <h1>Nano QOTD Studio</h1>
+                <div class="subtitle">GC9A01 Circular SPI Serial Bridge</div>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div id="timerBadge" class="status-badge" style="background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.4); color: #10b981; font-weight: 500;" title="Automatic Quote Timer (config.json)">
+                <span class="status-dot" style="background: #10b981;"></span>
+                <span id="timerText">⏱️ 60m (59:59)</span>
+            </div>
+            <div class="field-group" style="margin-bottom: 0;">
+                <select id="langSelect" class="select-control" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; font-weight: 600; background: #162033; border: 1px solid var(--accent-cyan); color: #fff; border-radius: 20px; cursor: pointer; outline: none;">
+                    <option value="it" selected>🇮🇹 Italiano</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+            <button id="openConfigBtn" class="btn-secondary" style="padding: 0.4rem 0.85rem; font-size: 0.85rem; font-weight: 600; border-radius: 20px; display: inline-flex; align-items: center; gap: 0.4rem;">
+                <span>⚙️</span> Config
+            </button>
+            <div id="connectionBadge" class="status-badge">
+                <span class="status-dot"></span>
+                <span id="statusText">Disconnected</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Left Column: Circular Display Simulator & Transfer Progress -->
+        <section class="card">
+            <div class="card-title">
+                <span>🎯</span> GC9A01 Circular Screen (240x240)
+            </div>
+
+            <div class="simulator-wrapper">
+                <div class="gc9a01-bezel">
+                    <canvas id="displayCanvas" width="240" height="240"></canvas>
+                </div>
+                <div class="display-info">GC9A01 1.28" TFT • 240x240 • RGB565</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span>Block Transfer Progress</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progressBarFill" class="progress-bar-fill"></div>
+                </div>
+                <div id="progressDetails" class="display-info" style="text-align: left; margin-top: 0.2rem;">Idle</div>
+            </div>
+
+            <div class="button-row">
+                <button type="button" id="pickRandomBtn" class="btn-secondary" style="flex: 1;" title="Pick a random quote and background for preview without sending">
+                    <span>🎲</span> Pick Random
+                </button>
+                <button type="button" id="sendQotdBtn" class="btn-primary" style="flex: 1;" title="Stream current preview to Arduino Nano GC9A01 LCD">
+                    <span>🚀</span> Send QOTD
+                </button>
+            </div>
+            <div class="button-row" style="align-items: center;">
+                <button type="button" id="randomBgBtn" class="btn-secondary" style="flex: 1;" title="Change to another random dial background for current quote">
+                    <span>🎨</span> Random Background
+                </button>
+                <select id="damaskModeSelect" class="select-control" style="width: auto; min-width: 145px; padding: 0.62rem 0.75rem; font-size: 0.84rem;" title="Damask tile overlay mode over radial gradients">
+                    <option value="always" selected>🏛️ Damask: Always</option>
+                    <option value="randomly">🎲 Damask: Randomly</option>
+                    <option value="never">🎨 Damask: Never</option>
+                </select>
+            </div>
+
+            <div id="timerDetails" style="font-size: 0.8rem; color: var(--text-secondary); text-align: center; margin-top: 0.6rem; line-height: 1.4;">
+                ⏱️ Auto-refresh: <strong style="color: var(--accent-cyan);" id="timerIntervalLabel">Every 60m</strong> (Next in <span id="timerCountdown" style="color: #fff; font-weight: 600;">59m 59s</span>)<br>
+                <span>🛡️ No-repeat: <strong id="timerWindowLabel" style="color: #10b981;">20 shots</strong> • 🎲 Pool: <strong id="activePoolLabel" style="color: var(--accent-gold);">Overall (1488)</strong></span>
+            </div>
+        </section>
+
+        <!-- Right Column: Serial Controls, Custom Quote & Terminal -->
+        <section style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- Serial Control Card -->
+            <div class="card">
+                <div class="card-title">
+                    <span>🔌</span> Web Serial Connection
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="field-group">
+                        <label class="field-label" for="baudSelect">Baud Rate</label>
+                        <select id="baudSelect" class="select-control">
+                            <option value="115200" selected>115200 (Standard)</option>
+                            <option value="250000">250000 (Fast • 0% err)</option>
+                            <option value="500000">500000 (Ultra Fast • 0% err)</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group" style="justify-content: flex-end;">
+                        <div class="button-row">
+                            <button type="button" id="connectBtn" class="btn-accent" style="flex: 1;">Connect Nano</button>
+                            <button type="button" id="reconnectSerialBtn" class="btn-secondary" title="Reset stalled serial link, re-init GC9A01 display, and push current QOTD">🔄 Reset &amp; Reconnect</button>
+                            <button type="button" id="disconnectBtn" class="btn-secondary" disabled>Disconnect</button>
+                            <button type="button" id="rebootDeviceBtn" class="btn-danger" title="Send REBOOT to firmware: hardware re-init GC9A01 display & auto-stream current QOTD" disabled>⚡ Reboot</button>
+                            <button type="button" id="resetDisplayBtn" class="btn-secondary" title="Show boot splash on GC9A01 display" disabled>Splash</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; font-size: 0.78rem; color: var(--text-secondary);">
+                    <span id="pairedPortHint">Serial ready • Click <strong>Reset &amp; Reconnect</strong> if port stalls or shows occupied.</span>
+                    <button type="button" id="forgetSerialBtn" class="btn-secondary" style="padding: 0.28rem 0.65rem; font-size: 0.75rem;" title="Release and forget all paired browser serial ports">🔓 Unpair Port</button>
+                </div>
+            </div>
+
+            <!-- Author Search & Quote Selection Card -->
+            <div class="card">
+                <div class="card-title">
+                    <span>📚</span> Select Quote by Author (Historical, Cinema, Music &amp; Literature)
+                </div>
+
+                <search class="field-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+                        <label class="field-label" for="authorSearchInput" style="margin-bottom: 0;">Search Author, Poet, Writer, Filmmaker or Musician</label>
+                        <span id="authorSearchCount" class="author-badge-count">658 authors</span>
+                    </div>
+                    <div class="author-search-bar">
+                        <span class="search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" id="authorSearchInput" class="author-search-input" placeholder="Filter by name or genre (e.g. Dante, Leopardi, Calvino, Miles Davis, Fellini, Bowie...)" autocomplete="off" spellcheck="false">
+                        <button type="button" id="authorSearchClearBtn" class="search-clear-btn" aria-label="Clear search" title="Clear search" style="display: none;">✕</button>
+                    </div>
+                </search>
+
+                <div class="field-group">
+                    <label class="field-label" for="authorCategoryFilter">Filter by Collection / Genre / Role</label>
+                    <select id="authorCategoryFilter" class="select-control">
+                        <option value="all" selected>🌐 All Collections (1,488 quotes)</option>
+                        <option value="historical">📚 Historical Masters (400 quotes)</option>
+                        <optgroup label="✒️ World Literature &amp; Poetry (400 quotes)">
+                            <option value="literature">✒️ All World Literature &amp; Poetry</option>
+                            <option value="literature:Ancient & Classical">🏺 Literature • Ancient &amp; Classical</option>
+                            <option value="literature:Medieval & Renaissance">📜 Literature • Medieval &amp; Renaissance</option>
+                            <option value="literature:Romantic & 19th-c. Poetry">🌹 Poetry • Romantic &amp; 19th Century</option>
+                            <option value="literature:19th-Century Novel">📖 Literature • 19th-Century Novel</option>
+                            <option value="literature:20th-Century Poetry">🖋️ Poetry • 20th Century</option>
+                            <option value="literature:20th-Century Novel">📕 Literature • 20th-Century Novel</option>
+                        </optgroup>
+                        <optgroup label="🎬 Cinema World (248 quotes)">
+                            <option value="cinema">🎬 All Cinema World</option>
+                            <option value="cinema:Director">🎥 Cinema • Directors</option>
+                            <option value="cinema:Actor">🎭 Cinema • Actors</option>
+                            <option value="cinema:Composer">🎼 Cinema • Soundtrack Composers</option>
+                            <option value="cinema:Screenwriter">✍️ Cinema • Screenwriters &amp; Writers</option>
+                        </optgroup>
+                        <optgroup label="🎼 Art &amp; Jazz Music — No Mainstream (220 quotes)">
+                            <option value="music_art">🎼 All Art, Classical, Contemporary &amp; Jazz</option>
+                            <option value="music_art:Ancient & Early">🏛️ Music • Ancient &amp; Early</option>
+                            <option value="music_art:Baroque & Classical">🎻 Music • Baroque &amp; Classical</option>
+                            <option value="music_art:Romantic & Opera">🎹 Music • Romantic &amp; Opera</option>
+                            <option value="music_art:Contemporary">🌌 Music • Contemporary &amp; Avant-Garde</option>
+                            <option value="music_art:Jazz">🎷 Music • Jazz</option>
+                        </optgroup>
+                        <optgroup label="🎸 Mainstream Music (220 quotes)">
+                            <option value="music_mainstream">🎸 All Mainstream Music</option>
+                            <option value="music_mainstream:Rock">⚡ Mainstream • Rock &amp; Alternative</option>
+                            <option value="music_mainstream:Pop & Soul">🎤 Mainstream • Pop, Soul &amp; R&amp;B</option>
+                            <option value="music_mainstream:Techno & Electronic">🎛️ Mainstream • Techno &amp; Electronic</option>
+                            <option value="music_mainstream:Punk, Metal & Reggae">🔥 Mainstream • Punk, Metal &amp; Reggae</option>
+                            <option value="music_mainstream:Hip-Hop">🎧 Mainstream • Hip-Hop &amp; Rap</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="field-group">
+                        <label class="field-label" for="authorSelect">Select Author</label>
+                        <select id="authorSelect" class="select-control"></select>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="authorQuoteSelect">Select Quote</label>
+                        <select id="authorQuoteSelect" class="select-control"></select>
+                    </div>
+                </div>
+
+                <!-- Live Preview of Selected Quote -->
+                <div id="authorQuotePreviewBox" class="quote-preview-card">
+                    <img id="authorPreviewAvatar" class="quote-author-avatar" src="../cache/portraits/Leonardo_da_Vinci.png" alt="Author Portrait">
+                    <div class="quote-preview-text">
+                        <div id="authorPreviewMeta" class="quote-preview-meta">Leonardo da Vinci • Renaissance (1452–1519)</div>
+                        <div id="authorPreviewQuote" class="quote-preview-quote">"La semplicità è l'estrema sofisticazione."</div>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button id="sendSelectedQuoteBtn" class="btn-primary" style="flex: 2;">
+                        <span>🚀</span> Stream to GC9A01 LCD
+                    </button>
+                    <button id="previewSelectedQuoteBtn" class="btn-secondary" style="flex: 1;">
+                        <span>👁️</span> Preview
+                    </button>
+                    <button id="authorRandomBgBtn" class="btn-secondary" title="Change to a different random dial background">
+                        <span>🎲</span> Background
+                    </button>
+                    <button id="copyToCustomBtn" class="btn-secondary" title="Copy to Custom Quote inputs below">
+                        <span>📋</span> Edit in Custom
+                    </button>
+                </div>
+            </div>
+
+            <!-- Custom Quote Card -->
+            <div class="card">
+                <div class="card-title">
+                    <span>✍️</span> Custom Quote or Preview
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="customAuthor">Author Name</label>
+                    <input type="text" id="customAuthor" placeholder="e.g. Leonardo da Vinci, Giordano Bruno, Albert Einstein...">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="customQuote">Quote Text</label>
+                    <textarea id="customQuote" rows="2" placeholder="Enter custom quote text to render on the circular screen..."></textarea>
+                </div>
+
+                <div class="button-row">
+                    <button id="customSendBtn" class="btn-secondary" style="flex: 1;">
+                        <span>🎨</span> Render & Send Custom Quote
+                    </button>
+                </div>
+            </div>
+
+            <!-- Terminal & Hardware Pinout Card -->
+            <div class="card">
+                <div class="card-title">
+                    <span>📟</span> Live Serial Terminal & Hardware Event Log
+                </div>
+
+                <div id="logTerminal" class="terminal-window">
+                    <div class="log-entry info">[System] Ready. Connect Arduino Nano or press the hardware button to trigger QOTD.</div>
+                </div>
+
+                <div style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; background: #0c121f; padding: 0.75rem 1rem; border-radius: 6px; border: 1px solid var(--border-color);">
+                    <strong>Arduino Nano Wiring:</strong><br>
+                    • SPI Display GC9A01: <code>SCK &rarr; D13</code> | <code>MOSI/SDA &rarr; D11</code> | <code>CS &rarr; D10</code> | <code>DC &rarr; D9</code> | <code>RST &rarr; D8</code> | <code>VCC/GND</code><br>
+                    • QOTD Trigger Button: <code>Pin D2 &rarr; Push Button &rarr; GND</code> (Internal Pullup Active)
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Nano QOTD &bull; Arduino Nano ATmega328P with GC9A01 240x240 LCD &bull; Low-RAM Chunk Streaming Bridge - proudly baked from free use by Marco Fusetti @jacopixeldump
+    </footer>
+
+    <!-- Configuration Manager Native Modal Dialog -->
+    <dialog id="configModal" class="config-modal" aria-labelledby="configDialogTitle" closedby="any">
+        <form method="dialog" class="config-modal-form">
+            <div class="dialog-header">
+                <h2 id="configDialogTitle"><span>⚙️</span> Configuration Manager</h2>
+                <button type="button" id="closeConfigBtn" class="btn-close" aria-label="Close settings">✕</button>
+            </div>
+
+            <div class="config-body">
+                <div class="config-sections">
+                    <div class="config-col">
+                        <!-- Quote Sources Section -->
+                        <div class="config-group">
+                            <div class="config-group-title">🎬 Quote Sources &amp; Random Pool</div>
+                            <div class="config-row">
+                                <label class="config-label" for="cfgIncludeHistorical" style="cursor: pointer;">
+                                    <span>📚 Historical Masters</span>
+                                    <span class="config-desc">400 quotes from Renaissance to 20th century</span>
+                                </label>
+                                <input type="checkbox" id="cfgIncludeHistorical" class="config-checkbox">
+                            </div>
+                            <div class="config-row">
+                                <label class="config-label" for="cfgIncludeCinema" style="cursor: pointer;">
+                                    <span>🎬 Cinema World</span>
+                                    <span class="config-desc">248 quotes: Directors, Actors, Soundtrack Composers &amp; Writers</span>
+                                </label>
+                                <input type="checkbox" id="cfgIncludeCinema" class="config-checkbox">
+                            </div>
+                            <div class="config-row">
+                                <label class="config-label" for="cfgIncludeMusicArt" style="cursor: pointer;">
+                                    <span>🎼 Music (Ancient, Classical, Contemporary &amp; Jazz)</span>
+                                    <span class="config-desc">220 quotes from ancient to contemporary art music + jazz (no mainstream)</span>
+                                </label>
+                                <input type="checkbox" id="cfgIncludeMusicArt" class="config-checkbox">
+                            </div>
+                            <div class="config-row">
+                                <label class="config-label" for="cfgIncludeMusicMainstream" style="cursor: pointer;">
+                                    <span>🎸 Mainstream Music (Pop, Rock, Techno &amp; Hip-Hop)</span>
+                                    <span class="config-desc">220 quotes from pop, rock, techno, electronic, punk, metal &amp; hip-hop</span>
+                                </label>
+                                <input type="checkbox" id="cfgIncludeMusicMainstream" class="config-checkbox">
+                            </div>
+                            <div class="config-row">
+                                <label class="config-label" for="cfgIncludeLiterature" style="cursor: pointer;">
+                                    <span>✒️ World Literature &amp; Poetry</span>
+                                    <span class="config-desc">400 quotes from iconic novelists, poets &amp; playwrights across history</span>
+                                </label>
+                                <input type="checkbox" id="cfgIncludeLiterature" class="config-checkbox">
+                            </div>
+                            <div class="config-row">
+                                <label class="config-label" for="cfgOverallRandom" style="cursor: pointer;">
+                                    <span>🎲 Overall Random Picks</span>
+                                    <span class="config-desc">Pick uniformly across all enabled quotes combined (uncheck for equal category weight)</span>
+                                </label>
+                                <input type="checkbox" id="cfgOverallRandom" class="config-checkbox">
+                            </div>
+                            <div id="cfgPoolSummary" class="config-pool-summary">Active random pool: 1488 quotes (Overall Random)</div>
+                        </div>
+
+                        <!-- Serial Settings Section -->
+                        <div class="config-group">
+                            <div class="config-group-title">🔌 Serial Bridge Defaults</div>
+                            <div class="config-row">
+                                <div class="config-label">
+                                    <span>Default Baud Rate</span>
+                                    <span class="config-desc">Serial transmission speed</span>
+                                </div>
+                                <select id="cfgSerialBaud" class="select-control" style="width: 150px;">
+                                    <option value="115200">115200 (Standard)</option>
+                                    <option value="250000">250000 (Fast)</option>
+                                    <option value="500000">500000 (Ultra Fast)</option>
+                                </select>
+                            </div>
+                            <div class="config-row">
+                                <div class="config-label">
+                                    <span>Default Port</span>
+                                    <span class="config-desc">Headless serial port path</span>
+                                </div>
+                                <input type="text" id="cfgSerialPort" placeholder="/dev/ttyUSB0" style="width: 160px;" class="select-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-col">
+                        <!-- Timer Settings Section -->
+                        <div class="config-group">
+                            <div class="config-group-title">⏱️ Timer &amp; Auto-Refresh</div>
+                            <div class="config-row">
+                                <div class="config-label">
+                                    <span>Enable Automatic Timer</span>
+                                    <span class="config-desc">Automatically cycles quotes periodically</span>
+                                </div>
+                                <input type="checkbox" id="cfgTimerEnabled" class="config-checkbox">
+                            </div>
+                            <div class="config-row">
+                                <div class="config-label">
+                                    <span>Interval (Minutes)</span>
+                                    <span class="config-desc">Time between auto-refreshes (default: 60)</span>
+                                </div>
+                                <input type="number" id="cfgTimerInterval" min="1" max="1440" style="width: 100px; text-align: center;" class="select-control">
+                            </div>
+                            <div class="config-row">
+                                <div class="config-label">
+                                    <span>No-Repeat Window (Shots)</span>
+                                    <span class="config-desc">Avoid repeating recent quote IDs (default: 20)</span>
+                                </div>
+                                <input type="number" id="cfgTimerWindow" min="1" max="200" style="width: 100px; text-align: center;" class="select-control">
+                            </div>
+                            <div class="config-row" style="background: rgba(0,0,0,0.25); padding: 0.5rem 0.75rem; border-radius: 6px;">
+                                <div class="config-label">
+                                    <span id="cfgHistoryBadge" style="font-size: 0.78rem; color: #10b981;">History: 0 past quotes in buffer</span>
+                                </div>
+                                <button type="button" id="clearHistoryBtn" class="btn-danger" style="padding: 0.3rem 0.7rem; font-size: 0.75rem;">
+                                    🗑️ Clear History
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Language & Behavior Section -->
+                        <div class="config-group">
+                            <div class="config-group-title">🌐 Behavior &amp; Display</div>
+                            <div class="config-row">
+                                <div class="config-label">
+                                    <span>Default Language</span>
+                                    <span class="config-desc">Display language for quotes</span>
+                                </div>
+                                <select id="cfgLanguage" class="select-control" style="width: 140px;">
+                                    <option value="it">🇮🇹 Italiano</option>
+                                    <option value="en">🇬🇧 English</option>
+                                </select>
+                            </div>
+                            <div class="config-row">
+                                <div class="config-label">
+                                    <span>Fetch on Startup</span>
+                                    <span class="config-desc">Automatically fetch quote when starting</span>
+                                </div>
+                                <input type="checkbox" id="cfgStartupFetch" class="config-checkbox">
+                            </div>
+                            <div class="config-row">
+                                <div class="config-label">
+                                    <span>Damask Tile Overlay</span>
+                                    <span class="config-desc">Overlay 12 historic damask motifs over dial gradients</span>
+                                </div>
+                                <select id="cfgDamaskMode" class="select-control" style="width: 145px;">
+                                    <option value="always">🏛️ Always</option>
+                                    <option value="randomly">🎲 Randomly</option>
+                                    <option value="never">🎨 Never</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <div class="button-row" style="margin-top: 0;">
+                    <button type="button" id="saveConfigBtn" class="btn-primary" style="flex: 2;">
+                        <span>💾</span> Save &amp; Apply
+                    </button>
+                    <button type="button" id="exportConfigBtn" class="btn-secondary" style="flex: 1;" title="Download config.json">
+                        <span>📥</span> Export JSON
+                    </button>
+                    <button type="button" id="resetConfigBtn" class="btn-danger" style="flex: 1;" title="Reset to defaults">
+                        <span>🔄</span> Reset
+                    </button>
+                </div>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Scripts -->
+    <script src="misc/js/quotes_fallback.js"></script>
+    <script src="misc/js/cinema_quotes.js"></script>
+    <script src="misc/js/music_art_quotes.js"></script>
+    <script src="misc/js/music_mainstream_quotes.js"></script>
+    <script src="misc/js/literature_quotes.js"></script>
+    <script src="misc/js/app.js"></script>
+</body>
+</html>

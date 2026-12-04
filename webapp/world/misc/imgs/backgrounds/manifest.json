@@ -1,0 +1,262 @@
+[
+  {
+    "file": "bg_01_emerald_bl.png",
+    "title": "Emerald (Bottom-Left)",
+    "color": [
+      14,
+      160,
+      65
+    ],
+    "focal": [
+      0.11,
+      0.91
+    ]
+  },
+  {
+    "file": "bg_02_forest_br.png",
+    "title": "Forest (Bottom-Right)",
+    "color": [
+      18,
+      140,
+      90
+    ],
+    "focal": [
+      0.89,
+      0.89
+    ]
+  },
+  {
+    "file": "bg_03_cyan_tl.png",
+    "title": "Cyan (Top-Left)",
+    "color": [
+      0,
+      160,
+      195
+    ],
+    "focal": [
+      0.11,
+      0.11
+    ]
+  },
+  {
+    "file": "bg_04_teal_tr.png",
+    "title": "Teal (Top-Right)",
+    "color": [
+      0,
+      145,
+      140
+    ],
+    "focal": [
+      0.89,
+      0.11
+    ]
+  },
+  {
+    "file": "bg_05_sapphire_bl.png",
+    "title": "Sapphire (Bottom-Left)",
+    "color": [
+      20,
+      105,
+      215
+    ],
+    "focal": [
+      0.11,
+      0.89
+    ]
+  },
+  {
+    "file": "bg_06_cobalt_bc.png",
+    "title": "Cobalt (Bottom-Center)",
+    "color": [
+      25,
+      80,
+      195
+    ],
+    "focal": [
+      0.5,
+      0.93
+    ]
+  },
+  {
+    "file": "bg_07_indigo_br.png",
+    "title": "Indigo (Bottom-Right)",
+    "color": [
+      70,
+      50,
+      195
+    ],
+    "focal": [
+      0.89,
+      0.89
+    ]
+  },
+  {
+    "file": "bg_08_purple_tl.png",
+    "title": "Purple (Top-Left)",
+    "color": [
+      125,
+      45,
+      195
+    ],
+    "focal": [
+      0.11,
+      0.11
+    ]
+  },
+  {
+    "file": "bg_09_amethyst_tr.png",
+    "title": "Amethyst (Top-Right)",
+    "color": [
+      145,
+      40,
+      185
+    ],
+    "focal": [
+      0.89,
+      0.11
+    ]
+  },
+  {
+    "file": "bg_10_magenta_bl.png",
+    "title": "Magenta (Bottom-Left)",
+    "color": [
+      195,
+      30,
+      110
+    ],
+    "focal": [
+      0.11,
+      0.89
+    ]
+  },
+  {
+    "file": "bg_11_crimson_br.png",
+    "title": "Crimson (Bottom-Right)",
+    "color": [
+      190,
+      30,
+      55
+    ],
+    "focal": [
+      0.89,
+      0.89
+    ]
+  },
+  {
+    "file": "bg_12_ruby_tc.png",
+    "title": "Ruby (Top-Center)",
+    "color": [
+      185,
+      38,
+      30
+    ],
+    "focal": [
+      0.5,
+      0.07
+    ]
+  },
+  {
+    "file": "bg_13_amber_bl.png",
+    "title": "Amber (Bottom-Left)",
+    "color": [
+      205,
+      95,
+      15
+    ],
+    "focal": [
+      0.11,
+      0.89
+    ]
+  },
+  {
+    "file": "bg_14_orange_br.png",
+    "title": "Orange (Bottom-Right)",
+    "color": [
+      210,
+      115,
+      20
+    ],
+    "focal": [
+      0.89,
+      0.89
+    ]
+  },
+  {
+    "file": "bg_15_gold_tl.png",
+    "title": "Gold (Top-Left)",
+    "color": [
+      190,
+      140,
+      20
+    ],
+    "focal": [
+      0.11,
+      0.11
+    ]
+  },
+  {
+    "file": "bg_16_bronze_bc.png",
+    "title": "Bronze (Bottom-Center)",
+    "color": [
+      170,
+      105,
+      40
+    ],
+    "focal": [
+      0.5,
+      0.93
+    ]
+  },
+  {
+    "file": "bg_17_midnight_lc.png",
+    "title": "Midnight (Left-Center)",
+    "color": [
+      15,
+      65,
+      160
+    ],
+    "focal": [
+      0.07,
+      0.5
+    ]
+  },
+  {
+    "file": "bg_18_rose_rc.png",
+    "title": "Rose (Right-Center)",
+    "color": [
+      185,
+      45,
+      85
+    ],
+    "focal": [
+      0.93,
+      0.5
+    ]
+  },
+  {
+    "file": "bg_19_jade_tl.png",
+    "title": "Jade (Top-Left)",
+    "color": [
+      16,
+      150,
+      110
+    ],
+    "focal": [
+      0.11,
+      0.11
+    ]
+  },
+  {
+    "file": "bg_20_scarlet_tr.png",
+    "title": "Scarlet (Top-Right)",
+    "color": [
+      175,
+      25,
+      40
+    ],
+    "focal": [
+      0.89,
+      0.11
+    ]
+  }
+]

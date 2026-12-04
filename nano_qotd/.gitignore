@@ -1,0 +1,15 @@
+# PlatformIO / pioarduino build artifacts & IDE metadata
+.pio/
+.vscode/
+
+# Local scratch / private reference assets
+stuff/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*~
