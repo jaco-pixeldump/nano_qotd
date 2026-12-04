@@ -2,6 +2,11 @@
 
 <p align="center">
   <a href="https://youtu.be/PjOVo-DDfP4">
+    <img src="nano_qotd_thumb-prod.png" alt="Nano QOTD — Quote of the Day on Steroids (From Idea to Running Device)" width="100%" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://youtu.be/PjOVo-DDfP4">
     <img src="https://img.shields.io/badge/YouTube-From%20Idea%20to%20Running%20Device-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Nano QOTD: From Idea to Running Device on YouTube" />
   </a>
 </p>
