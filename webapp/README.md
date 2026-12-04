@@ -51,6 +51,11 @@ A complete embedded firmware and software ecosystem that visualizes the **Quote 
 
 ```
 nano/nano_qotd/
+├── 3d/                             # 3D-printing-ready enclosure (Fusion .f3d + single .stl & .step parts to slice)
+│   ├── nano_qotdv2.f3d             # Full editable Autodesk Fusion project
+│   ├── stl/                        # 6 ready-to-slice STL parts (body_pipe_short, front_push, front_spacer, button_plate, push_plate, floor_cap)
+│   └── step/                       # 6 matching STEP CAD parts
+│
 ├── nano_qotd/                      # PlatformIO firmware project
 │   ├── platformio.ini              # Multi-board config (ATmega328P New/Old, ESP32, Every)
 │   ├── include/

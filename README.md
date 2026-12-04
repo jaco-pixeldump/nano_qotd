@@ -14,7 +14,7 @@
   🎬 <b>Project Video (From Idea to Running Device):</b> <a href="https://youtu.be/PjOVo-DDfP4">https://youtu.be/PjOVo-DDfP4</a>
 </p>
 
-A complete embedded firmware (**PlatformIO / pioarduino**) and cross-platform host ecosystem (**Web Serial Studio + Headless Python Daemon**) that streams 4× supersampled **Quote of the Day** cards with full-color author portraits, Playfair Display typography, and historic engraved damask overlays to a **240×240 circular GC9A01 SPI TFT LCD** driven by a classic **Arduino Nano (ATmega328P — 2 KB RAM)**.
+A complete embedded firmware (**PlatformIO / pioarduino**), **3D-printable enclosure** (`3d/`), and cross-platform host ecosystem (**Web Serial Studio + Headless Python Daemon**) that streams 4× supersampled **Quote of the Day** cards with full-color author portraits, Playfair Display typography, and historic engraved damask overlays to a **240×240 circular GC9A01 SPI TFT LCD** driven by a classic **Arduino Nano (ATmega328P — 2 KB RAM)**.
 
 ## Rendering Previews (`240×240` Circular Output)
 
@@ -94,6 +94,26 @@ Pin assignments and `DISPLAY_ROTATE_180` are configurable in [`nano_qotd/include
 - **Dual Host Modes (Windows, Linux & macOS):**
   - **WebApp Studio** (`webapp/`): Browser-based Web Serial UI (Chrome / Edge) with live circular bezel preview, author selector, config dialog, and live serial terminal.
   - **Headless Python Daemon** (`webapp/res/headless_bridge.py`): Auto-detects USB-UART ports (`COMx`, `/dev/ttyUSB*`, `/dev/ttyACM*`, `/dev/cu.usb*`), sends `REBOOT` on connect, handles hardware button presses (`BTN:PRESS`) and timed auto-refresh, and gracefully exits on disconnect with a single keypress.
+- **3D-Printing-Ready Enclosure (`3d/`):**
+  - Complete editable **Autodesk Fusion** CAD project (`3d/nano_qotdv2.f3d`) plus all **6 single enclosure parts ready to slice** in both **STL** (`3d/stl/`) and **STEP** (`3d/step/`) formats.
+
+---
+
+## 3D-Printable Enclosure (`3d/`)
+
+Everything needed to print the desktop circular housing shown in the banner above is included in [`3d/`](3d/):
+
+- **Complete CAD Project:** [`3d/nano_qotdv2.f3d`](3d/nano_qotdv2.f3d) — full Autodesk Fusion assembly ready for inspection, remixes, or tolerance adjustments.
+- **Individual Parts Ready to Slice** — provided as both **STL** ([`3d/stl/`](3d/stl/)) and **STEP** ([`3d/step/`](3d/step/)) for direct slicing in OrcaSlicer, PrusaSlicer, Bambu Studio, or Cura:
+
+| Part | STL (Mesh) | STEP (CAD) |
+| :--- | :--- | :--- |
+| **Main Body Pipe** | [`body_pipe_short.stl`](3d/stl/body_pipe_short.stl) | [`body_pipe_short.step`](3d/step/body_pipe_short.step) |
+| **Front Push Ring / Bezel** | [`front_push.stl`](3d/stl/front_push.stl) | [`front_push.step`](3d/step/front_push.step) |
+| **Front Spacer** | [`front_spacer.stl`](3d/stl/front_spacer.stl) | [`front_spacer.step`](3d/step/front_spacer.step) |
+| **Button Plate** | [`button_plate.stl`](3d/stl/button_plate.stl) | [`button_plate.step`](3d/step/button_plate.step) |
+| **Push Plate** | [`push_plate.stl`](3d/stl/push_plate.stl) | [`push_plate.step`](3d/step/push_plate.step) |
+| **Floor Cap / Base** | [`floor_cap.stl`](3d/stl/floor_cap.stl) | [`floor_cap.step`](3d/step/floor_cap.step) |
 
 ---
 
@@ -101,6 +121,11 @@ Pin assignments and `DISPLAY_ROTATE_180` are configurable in [`nano_qotd/include
 
 ```text
 nano_qotd/
+├── 3d/                                 # 3D-printing-ready enclosure project & single parts
+│   ├── nano_qotdv2.f3d                 # Complete Autodesk Fusion CAD assembly
+│   ├── stl/                            # 6 individual STL parts ready to slice
+│   └── step/                           # 6 individual STEP CAD parts for slicing/remixing
+│
 ├── nano_qotd/                          # PlatformIO / pioarduino firmware project
 │   ├── platformio.ini                  # Environments: nanoatmega328old, nanoatmega328new, ESP32, Every
 │   ├── include/
