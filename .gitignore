@@ -6,6 +6,9 @@
 stuff/
 **/stuff/
 
+# Remote VPS PHP LAMP porting (excluded from git)
+lab_webapp/
+
 # PlatformIO / pioarduino build artifacts & IDE metadata
 .pio/
 **/.pio/
