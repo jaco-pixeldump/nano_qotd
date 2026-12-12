@@ -129,7 +129,7 @@ def main():
         print("[ERROR] No quotes loaded.")
         sys.exit(1)
 
-    # Index existing files in cache/portraits
+    # Index existing files in world/misc/imgs/portraits
     existing_pngs = {f.name: f for f in CACHE_DIR.glob("*.png")}
     print(f"Existing PNG files before cleanup: {len(existing_pngs)}")
 

@@ -60,18 +60,15 @@ CACHE_DIR = WEBAPP_DIR / "cache"
 PORTRAITS_CACHE = WEBAPP_DIR / "world" / "misc" / "imgs" / "portraits"
 PORTRAITS_MANIFEST_PATH = PORTRAITS_CACHE / "manifest.json"
 PREVIEWS_CACHE = CACHE_DIR / "previews"
-BACKGROUNDS_DIR = CACHE_DIR / "backgrounds"
-DAMASK_DIR = CACHE_DIR / "damask"
+BACKGROUNDS_DIR = WEBAPP_DIR / "world" / "misc" / "imgs" / "backgrounds"
+DAMASK_DIR = WEBAPP_DIR / "world" / "misc" / "imgs" / "damask"
 LOGO_CANDIDATES = [
     WEBAPP_DIR / "world" / "misc" / "imgs" / "mfai_logo.png",
-    CACHE_DIR / "logo" / "mfai_logo.png",
-    CACHE_DIR / "logo" / "mfai_log.png",
 ]
 LOGO_PATH = next((p for p in LOGO_CANDIDATES if p.is_file() and p.stat().st_size > 128), LOGO_CANDIDATES[0])
 
 PLAYFAIR_DIRS = [
     WEBAPP_DIR / "world" / "misc" / "fonts" / "playfair",
-    CACHE_DIR / "fonts" / "playfair",
 ]
 
 def _resolve_playfair_path(bold=False, italic=False):
@@ -94,7 +91,6 @@ PLAYFAIR_FONT_PATH = _resolve_playfair_path(bold=True, italic=False)
 
 PORTRAITS_CACHE.mkdir(parents=True, exist_ok=True)
 PREVIEWS_CACHE.mkdir(parents=True, exist_ok=True)
-BACKGROUNDS_DIR.mkdir(parents=True, exist_ok=True)
 
 def get_playfair_font(size, bold=True, italic=False):
     font_path = _resolve_playfair_path(bold=bold, italic=italic)

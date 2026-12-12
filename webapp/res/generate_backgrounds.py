@@ -3,7 +3,7 @@
 Generates rich radial gradient backgrounds.
 Each background radiates from an outer edge/corner point with a vivid darkened color,
 fading smoothly into pure black at the opposite edge (matching the user's sample image).
-Saved in cache/backgrounds/ along with manifest.json.
+Saved in world/misc/imgs/backgrounds/ along with manifest.json.
 """
 
 import os
@@ -14,9 +14,7 @@ from pathlib import Path
 
 RES_DIR = Path(__file__).resolve().parent
 WEBAPP_DIR = RES_DIR.parent
-CACHE_DIR = WEBAPP_DIR / "cache"
-
-BG_DIR = CACHE_DIR / "backgrounds"
+BG_DIR = WEBAPP_DIR / "world" / "misc" / "imgs" / "backgrounds"
 BG_DIR.mkdir(parents=True, exist_ok=True)
 
 WIDTH = 480
