@@ -26,8 +26,8 @@ __pycache__/
 venv/
 env/
 
-# Runtime WebApp & Headless caches (regenerated automatically on demand,
-# or pre-populated via: python3 webapp/res/cache_all_portraits.py)
+# Runtime WebApp & Headless caches (previews, recent history; static portraits
+# live in webapp/world/misc/imgs/portraits/)
 webapp/cache/
 
 # OS & editor temporary files

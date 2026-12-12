@@ -79,7 +79,8 @@ nano/nano_qotd/
     │       │   ├── favicon.png     # 64x64 PNG browser favicon
     │       │   ├── favicon.ico     # Multi-size ICO browser favicon
     │       │   ├── backgrounds/    # Standalone copies of 20 radial gradient dial themes
-    │       │   └── damask/         # 12 historically authentic engraved damask tile overlays
+    │       │   ├── damask/         # 12 historically authentic engraved damask tile overlays
+    │       │   └── portraits/      # 653 deduplicated author portraits ({wikiTitle}.png) + manifest.json
     │       └── js/
     │           ├── app.js          # Web Serial API, quote renderer, multilingual switch, chunk streamer
     │           └── quotes_fallback.js # 400 verified quotes with Italian translations (ES6 fallback)
@@ -102,12 +103,9 @@ nano/nano_qotd/
     │   ├── start_webapp.sh         # WebApp server launcher (Linux / macOS terminal)
     │   ├── start_webapp.bat        # WebApp server launcher (Windows double-click / CMD)
     │   └── start_webapp.command    # WebApp server launcher (macOS Finder double-click)
-    └── cache/                      # Persistent asset cache (symlink-free)
-        ├── portraits/              # Deduplicated author portraits ({wikiTitle}.png) + manifest.json
-        ├── backgrounds/            # Radial gradient backgrounds (20 color themes)
-        ├── damask/                 # 12 authentic engraved historic damask overlays
-        ├── logo/                   # MFAI logo (mfai_logo.png)
-        └── previews/               # Rendered 240x240 previews ({id}_{lang}.png, preview.png)
+    └── cache/                      # Runtime cache (ignored in git: previews & recent quote history)
+        ├── previews/               # Rendered 240x240 previews ({id}_{lang}.png, preview.png)
+        └── recent_quote_history.json # No-repeat window history buffer
 ```
 
 ---
@@ -174,7 +172,7 @@ The classic **Arduino Nano (ATmega328P)** has **only 2,048 bytes of SRAM**:
      - Web UI: Live dropdown switch in header (`🇮🇹 Italiano` / `🇬🇧 English`).
      - Config: `"language": "it"` in `res/config.json`.
 3. **Deduplicated Local Portrait & Preview Caching**:
-   - All **653 unique author portraits** are cached locally as `cache/portraits/{wikiTitle}.png` with an O(1) `cache/portraits/manifest.json` index for instant offline rendering.
+   - All **653 unique author portraits** are bundled locally in `world/misc/imgs/portraits/{wikiTitle}.png` with an O(1) `world/misc/imgs/portraits/manifest.json` index for instant offline rendering.
    - Generated 240×240 screen renders are saved to `cache/previews/{id}_{lang}.png` and `cache/previews/preview.png`.
 4. **Circular Display Layout, Playfair Display Typography & Damask Overlays**:
    - Enlarged circular portrait (84 px diameter, R = 42 px) centered at Y = 56 px with dual Gold/White rim.

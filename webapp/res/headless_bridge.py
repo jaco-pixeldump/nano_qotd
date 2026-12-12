@@ -10,7 +10,7 @@ Features:
 - Language parameter (--lang / -l: "it" or "en").
 - Listens for physical button presses (BTN:PRESS) from the Arduino Nano.
 - Seeks Quote of the Day (400 curated historical deceased thinkers from Renaissance to 20th c.).
-- Caches portraits in cache/portraits/{id}_{wikiTitle}.png.
+- Uses deduplicated portraits in world/misc/imgs/portraits/{wikiTitle}.png (with manifest.json).
 - Caches previews in cache/previews/{id}_{lang}.png and cache/previews/preview.png.
 - Composes a 240x240 circular UI (4x supersampled with Lanczos anti-aliasing) and converts it to RGB565.
 - Transfers the 115,200 bytes image block-by-block (240 bytes/block) strictly complying with Nano's spare RAM.
@@ -57,7 +57,7 @@ RES_DIR = Path(__file__).resolve().parent
 WEBAPP_DIR = RES_DIR.parent
 CACHE_DIR = WEBAPP_DIR / "cache"
 
-PORTRAITS_CACHE = CACHE_DIR / "portraits"
+PORTRAITS_CACHE = WEBAPP_DIR / "world" / "misc" / "imgs" / "portraits"
 PORTRAITS_MANIFEST_PATH = PORTRAITS_CACHE / "manifest.json"
 PREVIEWS_CACHE = CACHE_DIR / "previews"
 BACKGROUNDS_DIR = CACHE_DIR / "backgrounds"
@@ -441,7 +441,7 @@ def resolve_portrait_filename(quote_id=None, author="", wiki="", fallback=None):
 
 def get_author_portrait(quote_entry):
     """
-    Retrieves deduplicated portrait via cache/portraits/manifest.json ({wikiTitle}.png).
+    Retrieves deduplicated portrait via world/misc/imgs/portraits/manifest.json ({wikiTitle}.png).
     If absent, queries Wikipedia REST API, caches canonically to disk, and returns the Image.
     """
     quote_id = quote_entry.get("id")

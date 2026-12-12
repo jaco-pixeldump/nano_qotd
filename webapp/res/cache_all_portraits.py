@@ -3,7 +3,7 @@
 Deduplicates and pre-caches author portraits for all Nano QOTD collections.
 - Stores exactly ONE canonical portrait per unique author: {wikiTitle}.png
 - Drops all redundant {id}_{wikiTitle}.png files
-- Generates cache/portraits/manifest.json with O(1) lookup tables (by_id, by_author, by_wiki)
+- Generates world/misc/imgs/portraits/manifest.json with O(1) lookup tables (by_id, by_author, by_wiki)
 """
 
 import os
@@ -21,7 +21,7 @@ from PIL import Image
 SCRIPT_DIR = Path(__file__).resolve().parent
 RES_DIR = SCRIPT_DIR
 WEBAPP_DIR = SCRIPT_DIR.parent
-CACHE_DIR = WEBAPP_DIR / "cache" / "portraits"
+CACHE_DIR = WEBAPP_DIR / "world" / "misc" / "imgs" / "portraits"
 MANIFEST_PATH = CACHE_DIR / "manifest.json"
 CONFIG_PATH = RES_DIR / "config.json"
 

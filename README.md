@@ -144,7 +144,7 @@ nano_qotd/
     ├── index.html                      # Redirects to world/index.html
     ├── README.md                       # Detailed WebApp & Headless documentation
     ├── screenshots/                    # WebApp Studio & Configuration Manager screenshots
-    ├── world/                          # Standalone static frontend (CSS, JS, Playfair fonts, images)
+    ├── world/                          # Standalone static frontend (CSS, JS, Playfair fonts, backgrounds, damask & 653 portraits)
     └── res/                            # Python server, headless bridge, launchers & 5 QOTD JSON databases
 ```
 
@@ -193,9 +193,9 @@ pip install -r requirements.txt
 start_headless.bat --lang en --damask-mode randomly
 ```
 
-### 4. Optional: Pre-Cache All Author Portraits Locally
+### 4. Offline Portraits (Bundled Out-of-the-Box)
 
-Portraits are automatically fetched and cached to `webapp/cache/portraits/` on demand. To pre-populate all **653 deduplicated author portraits** for instant offline use:
+All **653 deduplicated author portraits** and `manifest.json` are bundled in `webapp/world/misc/imgs/portraits/` for instant offline use. If you add new custom authors to the JSON collections, re-run:
 
 ```bash
 cd webapp/res

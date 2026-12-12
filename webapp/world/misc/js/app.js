@@ -143,7 +143,7 @@ let portraitManifest = {
 
 async function loadPortraitManifest() {
     try {
-        const resp = await fetch('../cache/portraits/manifest.json');
+        const resp = await fetch('misc/imgs/portraits/manifest.json');
         if (resp.ok) {
             const data = await resp.json();
             if (data && typeof data === 'object') {
@@ -1051,9 +1051,9 @@ function initAuthorSelector() {
         if (previewQuote) previewQuote.textContent = `"${quoteText}"`;
         if (previewAvatar) {
             const resolvedFile = resolvePortraitFile(q);
-            previewAvatar.src = `../cache/portraits/${resolvedFile}`;
+            previewAvatar.src = `misc/imgs/portraits/${resolvedFile}`;
             previewAvatar.onerror = () => {
-                previewAvatar.src = '../cache/portraits/Erasmus.png';
+                previewAvatar.src = 'misc/imgs/portraits/Erasmus.png';
             };
         }
     }
@@ -2150,10 +2150,10 @@ async function fetchQuote() {
 }
 
 async function loadAuthorImage(authorName, portraitFile = null) {
-    // 1. Resolve via deduplicated cache/portraits/manifest.json first
+    // 1. Resolve via deduplicated misc/imgs/portraits/manifest.json first
     const resolvedFile = resolvePortraitFile(authorName, portraitFile);
     if (resolvedFile) {
-        const cachedUrl = `../cache/portraits/${resolvedFile}`;
+        const cachedUrl = `misc/imgs/portraits/${resolvedFile}`;
         const cachedImg = await tryLoadImage(cachedUrl);
         if (cachedImg) {
             log(`Loaded cached portrait: ${resolvedFile}`, "info");
