@@ -9,9 +9,17 @@
   <a href="https://youtu.be/PjOVo-DDfP4">
     <img src="https://img.shields.io/badge/YouTube-From%20Idea%20to%20Running%20Device-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Nano QOTD: From Idea to Running Device on YouTube" />
   </a>
+  <a href="https://youtu.be/bKNyBEH1BVg">
+    <img src="https://img.shields.io/badge/YouTube-Build%20Up%20Walkthrough-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Nano QOTD Build Up on YouTube" />
+  </a>
+  <a href="https://etlabora.info/lab/nano_qotd_ui/">
+    <img src="https://img.shields.io/badge/Online%20Web%20UI-etlabora.info-FF6600?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Nano QOTD Online Web UI" />
+  </a>
 </p>
 <p align="center">
-  🎬 <b>Project Video (From Idea to Running Device):</b> <a href="https://youtu.be/PjOVo-DDfP4">https://youtu.be/PjOVo-DDfP4</a>
+  🎬 <b>Project Video (From Idea to Running Device):</b> <a href="https://youtu.be/PjOVo-DDfP4">https://youtu.be/PjOVo-DDfP4</a><br />
+  🔧 <b>Build Up Video:</b> <a href="https://youtu.be/bKNyBEH1BVg">https://youtu.be/bKNyBEH1BVg</a><br />
+  🌐 <b>Online Web UI:</b> <a href="https://etlabora.info/lab/nano_qotd_ui/">https://etlabora.info/lab/nano_qotd_ui/</a>
 </p>
 
 A complete embedded firmware (**PlatformIO / pioarduino**), **3D-printable enclosure** (`3d/`), and cross-platform host ecosystem (**Web Serial Studio + Headless Python Daemon**) that streams 4× supersampled **Quote of the Day** cards with full-color author portraits, Playfair Display typography, and historic engraved damask overlays to a **240×240 circular GC9A01 SPI TFT LCD** driven by a classic **Arduino Nano (ATmega328P — 2 KB RAM)**.
@@ -32,6 +40,8 @@ A complete embedded firmware (**PlatformIO / pioarduino**), **3D-printable enclo
 ---
 
 ## WebApp Studio Screenshots
+
+> **Online Web UI (no local install required):** [https://etlabora.info/lab/nano_qotd_ui/](https://etlabora.info/lab/nano_qotd_ui/)
 
 <p align="center">
   <img src="webapp/screenshots/webapp_studio_main.png" alt="Nano QOTD WebApp Studio — Main Interface" width="100%" />
@@ -100,6 +110,8 @@ Pin assignments and `DISPLAY_ROTATE_180` are configurable in [`nano_qotd/include
 ---
 
 ## 3D-Printable Enclosure (`3d/`)
+
+> **Build Up Video:** [https://youtu.be/bKNyBEH1BVg](https://youtu.be/bKNyBEH1BVg)
 
 Everything needed to print the desktop circular housing shown in the banner above is included in [`3d/`](3d/):
 
