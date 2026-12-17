@@ -15,11 +15,15 @@
   <a href="https://etlabora.info/lab/nano_qotd_ui/">
     <img src="https://img.shields.io/badge/Online%20Web%20UI-etlabora.info-FF6600?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Nano QOTD Online Web UI" />
   </a>
+  <a href="https://www.printables.com/app/5ZpKOR1">
+    <img src="https://img.shields.io/badge/Printables-Nano%20QOTD%20App-FA6831?style=for-the-badge&logo=printables&logoColor=white" alt="Nano QOTD on Printables" />
+  </a>
 </p>
 <p align="center">
   🎬 <b>Project Video (From Idea to Running Device):</b> <a href="https://youtu.be/PjOVo-DDfP4">https://youtu.be/PjOVo-DDfP4</a><br />
   🔧 <b>Build Up Video:</b> <a href="https://youtu.be/bKNyBEH1BVg">https://youtu.be/bKNyBEH1BVg</a><br />
-  🌐 <b>Online Web UI:</b> <a href="https://etlabora.info/lab/nano_qotd_ui/">https://etlabora.info/lab/nano_qotd_ui/</a>
+  🌐 <b>Online Web UI:</b> <a href="https://etlabora.info/lab/nano_qotd_ui/">https://etlabora.info/lab/nano_qotd_ui/</a><br />
+  🖨️ <b>Printables App:</b> <a href="https://www.printables.com/app/5ZpKOR1">https://www.printables.com/app/5ZpKOR1</a>
 </p>
 
 A complete embedded firmware (**PlatformIO / pioarduino**), **3D-printable enclosure** (`3d/`), and cross-platform host ecosystem (**Web Serial Studio + Headless Python Daemon**) that streams 4× supersampled **Quote of the Day** cards with full-color author portraits, Playfair Display typography, and historic engraved damask overlays to a **240×240 circular GC9A01 SPI TFT LCD** driven by a classic **Arduino Nano (ATmega328P — 2 KB RAM)**.
@@ -111,7 +115,8 @@ Pin assignments and `DISPLAY_ROTATE_180` are configurable in [`nano_qotd/include
 
 ## 3D-Printable Enclosure (`3d/`)
 
-> **Build Up Video:** [https://youtu.be/bKNyBEH1BVg](https://youtu.be/bKNyBEH1BVg)
+> **Build Up Video:** [https://youtu.be/bKNyBEH1BVg](https://youtu.be/bKNyBEH1BVg)  
+> **Printables App:** [https://www.printables.com/app/5ZpKOR1](https://www.printables.com/app/5ZpKOR1)
 
 Everything needed to print the desktop circular housing shown in the banner above is included in [`3d/`](3d/):
 
